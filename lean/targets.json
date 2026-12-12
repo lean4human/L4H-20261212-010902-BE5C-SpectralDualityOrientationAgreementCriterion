@@ -24,6 +24,30 @@
           "value": "逐点判据用谱和的值及一阶导数，判断几何响应能否在闭概率单纯形的所有非中性分布上预测导数的符号。"
         }
       },
+      "review": {
+        "boundary_cases": "Test distributions may have zero coordinates. The comparison includes zero values of either sign expression, and the candidate treats a zero numerator vector separately from a nonzero vector with some zero coordinates.",
+        "correspondence": {
+          "conclusion": "At each parameter, agreement for every nonneutral distribution is equivalent to a vanishing numerator derivative when the numerator vector vanishes, or to the stated common scalar and sitewise inequalities when the vector is nonzero.",
+          "correspondence": "Finite types enumerate the sites and the spectral functions. Real trichotomy identifies the pair of strict-sign equivalences with equality of the three-valued signs. The Lean conclusion tests the coordinate criterion in both directions.",
+          "definitions": "Definition Two dot One gives the complete structure. The two numbered equations on page four define the spectral sums and coupling. Definition Two dot Two and the following paragraph give the closed neutral set and the response gradient at a neutral interior point.",
+          "hypotheses": "The frozen statement retains both amplitude axioms and all four skeleton axioms, along with spectral independence and positivity on the open interval. Differentiability on that interval makes the derivative in the direction question meaningful.",
+          "reviewer": "site-review--ofT5N2BOn_-5PbEK2kpN_WQ-gABK7HEACLJD3hBQO8",
+          "scope": "The source asks about arbitrary complete structures with the analytic hypotheses. The coordinate formula is a candidate supplied by the formalization. The paper establishes its own ratio criterion for a specified two-site model.",
+          "source_statement": "Vega Coso asks for a general criterion in the Orientation paragraph of Section Nine on page eighteen. Section Six specifies both signs and states the pointwise equivalence for the two-site model."
+        },
+        "dependencies": "The quotient and gradient use positive probability averages of the site denominators. Since the parameter lies in the open interval, differentiability on that interval supplies the ordinary derivatives used in Lean. The frozen proposition imports Mathlib.",
+        "domains": "Sites and modes form finite index sets, with at least one site. The spectral parameter is strictly between zero and one, the reference distribution is a neutral interior point, and test distributions range over the closed simplex outside the separatrix.",
+        "evidence": {
+          "audit_sha256": "8867de18861da123005618ea445620f29ccddcbeedbc504984930186e198d91a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0a3ee142dc42fdbc73683661d586a863cea5e659bf930f74f826f8ab5b51b774"
+        },
+        "nonvacuity": "The paper exhibits a complete two-site model with positive differentiable independent spectral functions, a neutral interior distribution and nonneutral vertices. This model permits both agreement and disagreement at interior parameters as its spectral functions vary.",
+        "preparer": "site-publication-b9bd960e6df9bf724caf671f5ca785e2c226ec7a",
+        "reviewer": "site-review--ofT5N2BOn_-5PbEK2kpN_WQ-gABK7HEACLJD3hBQO8",
+        "source_sha256": "eff0068c2b92aabd1513f2956cc7f529fc8756f5bf577d89f22250699daaaaca",
+        "target_digest": "8818548262eafded5aebcd8811f56ebc312b668d285f18514af55ed1149b16d8"
+      },
       "source": {
         "authors": [
           "Juan Antonio Vega Coso"
@@ -34,7 +58,7 @@
         "revision": "b9bd960e6df9bf724caf671f5ca785e2c226ec7a",
         "sha256": "eff0068c2b92aabd1513f2956cc7f529fc8756f5bf577d89f22250699daaaaca"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8818548262eafded5aebcd8811f56ebc312b668d285f18514af55ed1149b16d8"
     }
   }
