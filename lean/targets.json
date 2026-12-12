@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-010902-BE5C-SpectralDualityOrientationAgreementCriterion",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For an arbitrary complete spectral duality structure under the stated analytic hypotheses, give a necessary and sufficient condition at each $\\gamma\\in(0,1)$ for\n$$\n\\operatorname{sgn}\\bigl\\langle\\pi-\\pi^*,\\psi(\\gamma)\\bigr\\rangle\n=\n\\operatorname{sgn}\\bigl(\\partial_\\gamma C(\\pi,\\gamma)\\bigr)\n\\qquad\\text{for every }\\pi\\in\\overline{\\Delta}\\setminus\\Sigma.\n$$\nThe sign function takes the values $-1$, $0$, and $1$, so equality includes simultaneous vanishing. Probability vectors on the boundary are included.\n\nThe Lean target asks to verify the following candidate criterion using the spectral sums and their derivatives at the chosen parameter. If $w(\\gamma)=0$, the condition is $w'(\\gamma)=0$. Otherwise, the condition is that a single real $\\lambda$ satisfies\n$$\nw'_z(\\gamma)=\\lambda w_z(\\gamma)\n\\quad\\text{and}\\quad\n\\lambda s_z(\\gamma)-s'_z(\\gamma)\\ge0\n\\qquad\\text{for every }z\\in Z,\n$$\nwith strict inequality at every site with $w_z(\\gamma)\\ne0$. The required scalar in this case is determined by the ratio $w'_z(\\gamma)/w_z(\\gamma)$ at any site with $w_z(\\gamma)\\ne0$. Primes denote derivatives in the spectral parameter.",
+          "title": "Agreement of the geometric and analytic signs in spectral duality structures",
+          "value": "A pointwise criterion identifies when the geometric response predicts the derivative sign across the entire probability simplex outside the neutral set, using the values and first derivatives of the spectral sums."
+        },
+        "zh": {
+          "statement": "对满足所列分析假设的任意完整谱对偶结构，求一个逐点的充要条件，判定在给定 $\\gamma\\in(0,1)$ 时是否有\n$$\n\\operatorname{sgn}\\bigl\\langle\\pi-\\pi^*,\\psi(\\gamma)\\bigr\\rangle\n=\n\\operatorname{sgn}\\bigl(\\partial_\\gamma C(\\pi,\\gamma)\\bigr)\n\\qquad\\text{对每个 }\\pi\\in\\overline{\\Delta}\\setminus\\Sigma.\n$$\n符号函数取值为 $-1$、$0$、$1$，所以同号也包括两者同时为零。概率向量的取值范围包含单纯形的边界。\n\nLean 目标要求验证下列基于该点谱和及其导数的候选判据。若 $w(\\gamma)=0$，条件为 $w'(\\gamma)=0$。其余情形的条件是存在同一个实数 $\\lambda$，使\n$$\nw'_z(\\gamma)=\\lambda w_z(\\gamma)\n\\quad\\text{且}\\quad\n\\lambda s_z(\\gamma)-s'_z(\\gamma)\\ge0\n\\qquad\\text{对每个 }z\\in Z,\n$$\n并且每个满足 $w_z(\\gamma)\\ne0$ 的位置都取严格不等号。此时任取一个满足 $w_z(\\gamma)\\ne0$ 的位置，商 $w'_z(\\gamma)/w_z(\\gamma)$ 即确定所需的标量。撇号表示对谱参数求导。",
+          "title": "谱对偶结构中几何符号与解析符号的一致判据",
+          "value": "逐点判据用谱和的值及一阶导数，判断几何响应能否在闭概率单纯形的所有非中性分布上预测导数的符号。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Juan Antonio Vega Coso"
+        ],
+        "locator": "Section Nine, page eighteen, the Orientation paragraph.",
+        "path": "README.md",
+        "prior_credit": "Juan Antonio Vega Coso proved the two-site coincidence criterion in Theorem Six dot Two. Remark Six dot Four credits Tony Newton with the first counterexample to the earlier unconditional orientation conjecture.",
+        "revision": "b9bd960e6df9bf724caf671f5ca785e2c226ec7a",
+        "sha256": "eff0068c2b92aabd1513f2956cc7f529fc8756f5bf577d89f22250699daaaaca"
+      },
+      "state": "preparing",
+      "target_digest": "8818548262eafded5aebcd8811f56ebc312b668d285f18514af55ed1149b16d8"
+    }
+  }
 }
