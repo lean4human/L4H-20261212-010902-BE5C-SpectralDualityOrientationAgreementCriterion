@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Fixed points of the involution and singleton site sets are included. The nonempty-site and column independence assumptions exclude an empty spectral family in an admissible instance.",
+      "clause": "complete-structure",
+      "conclusion": "The six conditions are premises of the pointwise equivalence for the full class of complete structures.",
+      "definitions": "The independent family in Lean is indexed by sites and takes values in real vectors indexed by modes, matching the paper’s columns of the amplitude matrix.",
+      "dependencies": "The site set and weight conditions force the orbit product to be positive. The Lean statement can use its square root without a separate positivity axiom.",
+      "hypotheses": "Nonempty sites, involution, strict weight positivity, constant orbit product, independence of the amplitude columns and weighted duality encode the six conditions of Definition Two dot One.",
+      "nonvacuity": "The model in Section Six has two sites, the swap involution, unit weights and identity first amplitudes, and satisfies the complete-structure conditions.",
+      "quantifiers": "The target ranges over all finite sites, finite mode families, involutions, real weights, a real orbit product and both real amplitude families. Every finite site set admits the finite indexing used here.",
+      "scope_and_credit": "Vega Coso gives the complete-structure axioms in Definition Two dot One on pages three and four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "No derivatives at zero or one enter the comparison. Sitewise positivity suffices for a positive average even when a probability vector gives weight zero to some sites.",
+      "clause": "analytic-hypotheses",
+      "conclusion": "These hypotheses supply the analytic setting for comparing the sign of the ordinary coupling derivative with the sign of the response gradient pairing.",
+      "definitions": "The Lean interval subtype gives real-valued spectral functions on the open interval. The presentation by functions on the real line allows evaluation of ordinary derivatives at interior parameters.",
+      "dependencies": "An interior point has an interval neighborhood, so differentiability on the open interval yields ordinary differentiability there. Arbitrary values of the real-valued extensions outside the interval do not affect that derivative.",
+      "hypotheses": "The first and second analytic hypotheses of Section Two require spectral independence and pointwise positivity of the denominator sum. Section Six uses differentiable spectral functions to define the sign comparison.",
+      "nonvacuity": "The pair consisting of one plus the parameter and the constant two from Corollary Six dot Three is differentiable and independent and gives a positive denominator sum in the stated model.",
+      "quantifiers": "Linear independence concerns the full family after restricting to the parameter interval. Differentiability is required for every mode and spectral-sum positivity for every site and every parameter in that interval.",
+      "scope_and_credit": "The paper identifies independence and positivity as analytic hypotheses. The differentiability premise is the regularity used by the orientation comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A probability vector supported on a single site still has a positive denominator, since that denominator is the spectral sum at that site.",
+      "clause": "spectral-sums-and-coupling",
+      "conclusion": "The coupling in the frozen display is exactly the quotient under the Lean derivative. The centered vector subtracts the invariant level times the denominator vector from the numerator vector.",
+      "definitions": "The numerator sums each spectral function times its first amplitude. The denominator sums that function times the sum of the two amplitudes. The invariant level uses the positive square root of the orbit product.",
+      "dependencies": "The finite sums use the mode index for the spectral sums and the site index for the pairing. The scalar invariant is constant in the spectral parameter.",
+      "hypotheses": "Amplitude duality gives the structural relation between the two spectral sums. The positivity hypothesis and the unit mass of a probability vector make its denominator average positive.",
+      "nonvacuity": "In the two-site model the denominator is the sum of the two positive spectral functions at each site, so all normalized distributions have a positive denominator average.",
+      "quantifiers": "Both sums are defined at every site and parameter. The pairing sums over all sites, and the coupling quotient uses the particular distribution being tested.",
+      "scope_and_credit": "The spectral sums and quotient are Equations One and Two in Section Two. The paper gives the invariant level in the paragraph following Definition Two dot One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The tested domain retains boundary probability vectors. A boundary distribution satisfying the balance equations is neutral and is excluded from the test.",
+      "clause": "closed-simplex-and-neutral-gradient",
+      "conclusion": "The geometric expression pairs the displacement from the reference point with the response gradient, preserving the order of subtraction in the paper.",
+      "definitions": "Neutrality in Lean is the linear balance equation at every site. Intersecting it with probability gives the closed separatrix. The response gradient divides the centered vector by the denominator average at the reference point.",
+      "dependencies": "The closed simplex condition implies the usual upper bound of one on every coordinate. The reference denominator is strictly positive by the sitewise spectral-sum hypothesis.",
+      "hypotheses": "Positive reference coordinates and unit mass give an interior probability vector. Its neutrality is required alongside the six structural conditions and the analytic hypotheses.",
+      "nonvacuity": "Positive neutral reference weights exist by assigning equal mass at a fixed point before normalization and positive masses in the prescribed balance ratio on each two-cycle.",
+      "quantifiers": "The statement permits every neutral reference point with strictly positive coordinates. It tests each distribution of nonnegative coordinates and unit mass that fails the neutral balance equations.",
+      "scope_and_credit": "Definition Two dot Two and the paragraph following it provide the neutral balance and the response gradient. The Lean variables implement their finite-coordinate forms.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Agreement requires matching zero values. The comparison also includes vertices whenever they lie outside the neutral set. Both features occur in the scope of Section Six.",
+      "clause": "pointwise-three-valued-agreement",
+      "conclusion": "Both strict positive and strict negative signs are equivalent in the two expressions. Real trichotomy then makes vanishing simultaneous and yields equality of their three-valued signs.",
+      "definitions": "The first sign is the sign of the gradient pairing and the second is the sign of the partial parameter derivative of the coupling with the tested distribution held fixed.",
+      "dependencies": "The parameter derivative holds the distribution fixed while differentiating the full quotient of the two probability averages. It uses the differentiability and denominator positivity already audited.",
+      "hypotheses": "The parameter lies in the open interval and the tested distribution may lie on the closed simplex boundary. The reference point has strictly positive coordinates and is neutral.",
+      "nonvacuity": "For the two-site model with the swap involution, both vertices are nonneutral. The source provides spectral families with actual disagreement at interior parameters.",
+      "quantifiers": "For each admissible structure, reference distribution and interior parameter, the same chosen parameter is used in both sign expressions for every nonneutral probability vector.",
+      "scope_and_credit": "Section Six defines the sign comparison and Theorem Six dot Two settles the specified two-site model. The Orientation paragraph of Section Nine independently asks for a general criterion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition allows the centered vector to vanish at an isolated interior parameter. If every distribution is neutral, the closed-simplex comparison is vacuous and the centered vector is identically zero.",
+      "clause": "vanishing-numerator-branch",
+      "conclusion": "The conjunction of the two coordinatewise vanishing statements is exactly the zero-vector disjunct of the necessary and sufficient condition.",
+      "definitions": "Vanishing here is equality to the zero vector on the site index, and the derivative vector is the ordinary parameter derivative taken separately at each site.",
+      "dependencies": "The centered vector uses the constant invariant level, and each derivative is taken with respect to the parameter at a point of the open interval.",
+      "hypotheses": "The branch assumes the same complete structure, differentiable spectral functions and positive denominator averages as the other branch.",
+      "nonvacuity": "The zero-vector situation can occur in the source’s two-site model when the two spectral functions meet at the chosen parameter. Linear independence as functions permits such a meeting.",
+      "quantifiers": "This branch requires all coordinates of the centered numerator vector to vanish at the chosen parameter and all corresponding first derivatives to vanish there.",
+      "scope_and_credit": "The formalization proposes this branch as part of the general answer. Theorem Six dot Two explicitly treats vanishing of the geometric sign in its particular model.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero coordinate of a nonzero vector still requires its derivative to vanish and the corresponding inequality to be weak. The ratio for the scalar is taken only at a nonzero coordinate.",
+      "clause": "nonzero-numerator-branch",
+      "conclusion": "Lean requires the proportionality and weak inequality at every site, with strict inequality at each nonzero coordinate. The outer equivalence places this entire condition in both directions.",
+      "definitions": "The derivative of the centered numerator vector must be the scalar multiple of that vector. The second expression is the scalar times the site denominator sum minus its derivative.",
+      "dependencies": "The ratio assertion in the manuscript follows directly from the proportionality equation at any nonzero coordinate. It introduces no separate witness beyond the real scalar quantified in Lean.",
+      "hypotheses": "The displayed nonzero branch uses the same complete-structure and analytic hypotheses. Its witness is required only when the centered vector has a nonzero coordinate.",
+      "nonvacuity": "The presence of a nonzero coordinate determines the scalar by division at that coordinate. Requiring that same scalar at all sites is stronger than independent choices at individual sites.",
+      "quantifiers": "At a fixed interior parameter with at least one nonzero coordinate, a single real scalar is shared by every site. The condition does not require one scalar to serve every parameter.",
+      "scope_and_credit": "The scalar and coordinate inequalities are the formalization’s candidate for the question on page eighteen. Vega Coso’s Theorem Six dot Two gives a criterion stated using the spectral ratio in its specified two-site structure.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0a3ee142dc42fdbc73683661d586a863cea5e659bf930f74f826f8ab5b51b774",
+  "repository": "lean4human/L4H-20261212-010902-BE5C-SpectralDualityOrientationAgreementCriterion",
+  "reviewer_operation": "site-review--ofT5N2BOn_-5PbEK2kpN_WQ-gABK7HEACLJD3hBQO8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The independent question is in the Orientation paragraph on page eighteen of the first arXiv version. Section Six supplies the two sign expressions and the parameter-by-parameter comparison for all nonneutral distributions. The frozen manuscript retains that quantifier order, the closed testing simplex including its boundary, and the zero sign. Definitions Two dot One and Two dot Two and the two numbered equations supply the structure, separatrix, gradient and coupling. Both branches of the proposed general criterion match the Lean statement, including the placement of the common real scalar and the weak and strict inequalities.",
+  "source_digest": "eff0068c2b92aabd1513f2956cc7f529fc8756f5bf577d89f22250699daaaaca",
+  "target_id": "proposition"
+}

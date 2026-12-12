@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $Z$ be a nonempty finite set of sites and let $\\sigma:Z\\to Z$ be an involution. A weight $\\kappa:Z\\to\\mathbb R$ and a constant $K\\in\\mathbb R$ satisfy $\\kappa(z)>0$ and $\\kappa(z)\\kappa(\\sigma z)=K$ at every site. For the two families of real amplitudes $A_\\nu,B_\\nu:Z\\to\\mathbb R$, indexed by $1\\le \\nu\\le N$, the columns $(A_\\nu(z))_{\\nu=1}^N$ are linearly independent as $z$ varies and $B_\\nu(z)=\\kappa(z)A_\\nu(\\sigma z)$ for every $\\nu,z$.",
+      "id": "complete-structure",
+      "lean_fragment": "  ∀ (m N : ℕ) (σ : Fin m → Fin m) (κ : Fin m → ℝ) (K : ℝ)\n    (A B : Fin N → Fin m → ℝ) (f : Fin N → ℝ → ℝ),\n    0 < m →\n    Function.Involutive σ →\n    (∀ z, 0 < κ z) →\n    (∀ z, κ z * κ (σ z) = K) →\n    LinearIndependent ℝ (fun z : Fin m => fun ν : Fin N => A ν z) →\n    (∀ ν z, B ν z = κ z * A ν (σ z)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "On $I=(0,1)$, the real spectral functions $f_\\nu:I\\to\\mathbb R$ are linearly independent and differentiable. For each site and parameter put\n$$\nu_z(\\gamma)=\\sum_{\\nu=1}^N f_\\nu(\\gamma)A_\\nu(z),\n\\qquad\ns_z(\\gamma)=\\sum_{\\nu=1}^N f_\\nu(\\gamma)\\bigl(A_\\nu(z)+B_\\nu(z)\\bigr).\n$$\nAssume $s_z(\\gamma)>0$ for every $z\\in Z$ and $\\gamma\\in I$. Write $\\langle\\pi,x\\rangle=\\sum_{z\\in Z}\\pi_z x_z$ and use the closed probability simplex",
+      "id": "analytic-hypotheses",
+      "lean_fragment": "    LinearIndependent ℝ (fun ν : Fin N => fun t : Set.Ioo (0 : ℝ) 1 => f ν t.1) →\n    (∀ ν, DifferentiableOn ℝ (f ν) (Set.Ioo 0 1)) →\n    let u : Fin m → ℝ → ℝ := fun z t =>\n      Finset.univ.sum (fun ν => f ν t * A ν z)\n    let s : Fin m → ℝ → ℝ := fun z t =>\n      Finset.univ.sum (fun ν => f ν t * (A ν z + B ν z))\n    let invariant : ℝ := 1 / (1 + Real.sqrt K)\n    let w : Fin m → ℝ → ℝ := fun z t => u z t - invariant * s z t\n    let dot : (Fin m → ℝ) → (Fin m → ℝ) → ℝ := fun p x =>\n      Finset.univ.sum (fun z => p z * x z)\n    let probability : (Fin m → ℝ) → Prop := fun p =>\n      (∀ z, 0 ≤ p z) ∧ (Finset.univ.sum (fun z => p z)) = 1\n    let neutral : (Fin m → ℝ) → Prop := fun p =>\n      ∀ z, Real.sqrt K * p (σ z) = κ z * p z\n    (∀ z (t : ℝ), t ∈ Set.Ioo (0 : ℝ) 1 → 0 < s z t) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "On $I=(0,1)$, the real spectral functions $f_\\nu:I\\to\\mathbb R$ are linearly independent and differentiable. For each site and parameter put\n$$\nu_z(\\gamma)=\\sum_{\\nu=1}^N f_\\nu(\\gamma)A_\\nu(z),\n\\qquad\ns_z(\\gamma)=\\sum_{\\nu=1}^N f_\\nu(\\gamma)\\bigl(A_\\nu(z)+B_\\nu(z)\\bigr).\n$$\nAssume $s_z(\\gamma)>0$ for every $z\\in Z$ and $\\gamma\\in I$. Write $\\langle\\pi,x\\rangle=\\sum_{z\\in Z}\\pi_z x_z$ and use the closed probability simplex\n$$\n\\overline{\\Delta}=\\Bigl\\{\\pi\\in\\mathbb R^Z:\\ \\pi_z\\ge0\\ \\text{for all }z,\\ \\sum_{z\\in Z}\\pi_z=1\\Bigr\\}.\n$$\nDefine the invariant level, the coupling, and the separatrix by\n$$\nC^*=\\frac{1}{1+\\sqrt K},\n\\qquad\nC(\\pi,\\gamma)=\\frac{\\langle\\pi,u(\\gamma)\\rangle}{\\langle\\pi,s(\\gamma)\\rangle},\n\\qquad\n\\Sigma=\\bigl\\{\\pi\\in\\overline{\\Delta}:\\ \\sqrt K\\,\\pi_{\\sigma z}=\\kappa(z)\\pi_z\\ \\text{for all }z\\bigr\\}.\n$$",
+      "id": "spectral-sums-and-coupling",
+      "lean_fragment": "    let u : Fin m → ℝ → ℝ := fun z t =>\n      Finset.univ.sum (fun ν => f ν t * A ν z)\n    let s : Fin m → ℝ → ℝ := fun z t =>\n      Finset.univ.sum (fun ν => f ν t * (A ν z + B ν z))\n    let invariant : ℝ := 1 / (1 + Real.sqrt K)\n    let w : Fin m → ℝ → ℝ := fun z t => u z t - invariant * s z t\n    let dot : (Fin m → ℝ) → (Fin m → ℝ) → ℝ := fun p x =>\n      Finset.univ.sum (fun z => p z * x z)\n    let probability : (Fin m → ℝ) → Prop := fun p =>\n      (∀ z, 0 ≤ p z) ∧ (Finset.univ.sum (fun z => p z)) = 1\n    let neutral : (Fin m → ℝ) → Prop := fun p =>\n      ∀ z, Real.sqrt K * p (σ z) = κ z * p z\n    (∀ z (t : ℝ), t ∈ Set.Ioo (0 : ℝ) 1 → 0 < s z t) →\n    ∀ (pStar : Fin m → ℝ), probability pStar → (∀ z, 0 < pStar z) → neutral pStar →\n    ∀ (γ : ℝ), γ ∈ Set.Ioo (0 : ℝ) 1 →\n      let wRate : Fin m → ℝ := fun z => deriv (w z) γ\n      let sRate : Fin m → ℝ := fun z => deriv (s z) γ\n      (∀ (p : Fin m → ℝ), probability p → ¬ neutral p →\n        let geometric := dot (fun z => p z - pStar z)\n          (fun z => w z γ / dot pStar (fun j => s j γ))\n        let analytic := deriv (fun t => dot p (fun z => u z t) / dot p (fun z => s z t)) γ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume $s_z(\\gamma)>0$ for every $z\\in Z$ and $\\gamma\\in I$. Write $\\langle\\pi,x\\rangle=\\sum_{z\\in Z}\\pi_z x_z$ and use the closed probability simplex\n$$\n\\overline{\\Delta}=\\Bigl\\{\\pi\\in\\mathbb R^Z:\\ \\pi_z\\ge0\\ \\text{for all }z,\\ \\sum_{z\\in Z}\\pi_z=1\\Bigr\\}.\n$$\nDefine the invariant level, the coupling, and the separatrix by\n$$\nC^*=\\frac{1}{1+\\sqrt K},\n\\qquad\nC(\\pi,\\gamma)=\\frac{\\langle\\pi,u(\\gamma)\\rangle}{\\langle\\pi,s(\\gamma)\\rangle},\n\\qquad\n\\Sigma=\\bigl\\{\\pi\\in\\overline{\\Delta}:\\ \\sqrt K\\,\\pi_{\\sigma z}=\\kappa(z)\\pi_z\\ \\text{for all }z\\bigr\\}.\n$$\nFix any $\\pi^*\\in\\Sigma$ with $\\pi^*_z>0$ for every site. Put $w_z(\\gamma)=u_z(\\gamma)-C^*s_z(\\gamma)$ and $\\psi(\\gamma)=w(\\gamma)/\\langle\\pi^*,s(\\gamma)\\rangle$.",
+      "id": "closed-simplex-and-neutral-gradient",
+      "lean_fragment": "    let w : Fin m → ℝ → ℝ := fun z t => u z t - invariant * s z t\n    let dot : (Fin m → ℝ) → (Fin m → ℝ) → ℝ := fun p x =>\n      Finset.univ.sum (fun z => p z * x z)\n    let probability : (Fin m → ℝ) → Prop := fun p =>\n      (∀ z, 0 ≤ p z) ∧ (Finset.univ.sum (fun z => p z)) = 1\n    let neutral : (Fin m → ℝ) → Prop := fun p =>\n      ∀ z, Real.sqrt K * p (σ z) = κ z * p z\n    (∀ z (t : ℝ), t ∈ Set.Ioo (0 : ℝ) 1 → 0 < s z t) →\n    ∀ (pStar : Fin m → ℝ), probability pStar → (∀ z, 0 < pStar z) → neutral pStar →\n    ∀ (γ : ℝ), γ ∈ Set.Ioo (0 : ℝ) 1 →\n      let wRate : Fin m → ℝ := fun z => deriv (w z) γ\n      let sRate : Fin m → ℝ := fun z => deriv (s z) γ\n      (∀ (p : Fin m → ℝ), probability p → ¬ neutral p →\n        let geometric := dot (fun z => p z - pStar z)\n          (fun z => w z γ / dot pStar (fun j => s j γ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an arbitrary complete spectral duality structure under the stated analytic hypotheses, give a necessary and sufficient condition at each $\\gamma\\in(0,1)$ for\n$$\n\\operatorname{sgn}\\bigl\\langle\\pi-\\pi^*,\\psi(\\gamma)\\bigr\\rangle\n=\n\\operatorname{sgn}\\bigl(\\partial_\\gamma C(\\pi,\\gamma)\\bigr)\n\\qquad\\text{for every }\\pi\\in\\overline{\\Delta}\\setminus\\Sigma.\n$$\nThe sign function takes the values $-1$, $0$, and $1$, so equality includes simultaneous vanishing. Probability vectors on the boundary are included.",
+      "id": "pointwise-three-valued-agreement",
+      "lean_fragment": "    ∀ (pStar : Fin m → ℝ), probability pStar → (∀ z, 0 < pStar z) → neutral pStar →\n    ∀ (γ : ℝ), γ ∈ Set.Ioo (0 : ℝ) 1 →\n      let wRate : Fin m → ℝ := fun z => deriv (w z) γ\n      let sRate : Fin m → ℝ := fun z => deriv (s z) γ\n      (∀ (p : Fin m → ℝ), probability p → ¬ neutral p →\n        let geometric := dot (fun z => p z - pStar z)\n          (fun z => w z γ / dot pStar (fun j => s j γ))\n        let analytic := deriv (fun t => dot p (fun z => u z t) / dot p (fun z => s z t)) γ\n        (0 < geometric ↔ 0 < analytic) ∧ (geometric < 0 ↔ analytic < 0)) ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target asks to verify the following candidate criterion using the spectral sums and their derivatives at the chosen parameter. If $w(\\gamma)=0$, the condition is $w'(\\gamma)=0$. Otherwise, the condition is that a single real $\\lambda$ satisfies",
+      "id": "vanishing-numerator-branch",
+      "lean_fragment": "    ∀ (γ : ℝ), γ ∈ Set.Ioo (0 : ℝ) 1 →\n      let wRate : Fin m → ℝ := fun z => deriv (w z) γ\n      let sRate : Fin m → ℝ := fun z => deriv (s z) γ\n      (∀ (p : Fin m → ℝ), probability p → ¬ neutral p →\n        let geometric := dot (fun z => p z - pStar z)\n          (fun z => w z γ / dot pStar (fun j => s j γ))\n        let analytic := deriv (fun t => dot p (fun z => u z t) / dot p (fun z => s z t)) γ\n        (0 < geometric ↔ 0 < analytic) ∧ (geometric < 0 ↔ analytic < 0)) ↔\n      (((∀ z, w z γ = 0) ∧ (∀ z, wRate z = 0)) ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target asks to verify the following candidate criterion using the spectral sums and their derivatives at the chosen parameter. If $w(\\gamma)=0$, the condition is $w'(\\gamma)=0$. Otherwise, the condition is that a single real $\\lambda$ satisfies\n$$\nw'_z(\\gamma)=\\lambda w_z(\\gamma)\n\\quad\\text{and}\\quad\n\\lambda s_z(\\gamma)-s'_z(\\gamma)\\ge0\n\\qquad\\text{for every }z\\in Z,\n$$\nwith strict inequality at every site with $w_z(\\gamma)\\ne0$. The required scalar in this case is determined by the ratio $w'_z(\\gamma)/w_z(\\gamma)$ at any site with $w_z(\\gamma)\\ne0$. Primes denote derivatives in the spectral parameter.",
+      "id": "nonzero-numerator-branch",
+      "lean_fragment": "      let wRate : Fin m → ℝ := fun z => deriv (w z) γ\n      let sRate : Fin m → ℝ := fun z => deriv (s z) γ\n      (∀ (p : Fin m → ℝ), probability p → ¬ neutral p →\n        let geometric := dot (fun z => p z - pStar z)\n          (fun z => w z γ / dot pStar (fun j => s j γ))\n        let analytic := deriv (fun t => dot p (fun z => u z t) / dot p (fun z => s z t)) γ\n        (0 < geometric ↔ 0 < analytic) ∧ (geometric < 0 ↔ analytic < 0)) ↔\n      (((∀ z, w z γ = 0) ∧ (∀ z, wRate z = 0)) ∨\n        ((∃ z, w z γ ≠ 0) ∧\n          ∃ scale : ℝ,\n            (∀ z, wRate z = scale * w z γ) ∧\n            (∀ z, 0 ≤ scale * s z γ - sRate z) ∧\n            (∀ z, w z γ ≠ 0 → 0 < scale * s z γ - sRate z)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b9bd960e6df9bf724caf671f5ca785e2c226ec7a",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition makes the general orientation question a pointwise equivalence. It tests a candidate based on the spectral sums and their first derivatives for every nonneutral distribution in the closed probability simplex, including its boundary.",
+      "credit": "Juan Antonio Vega Coso posed the general question and proved the coincidence criterion for the specified two-site model. The paper credits Tony Newton with the first counterexample to the earlier unconditional agreement conjecture. The coordinate criterion in the frozen proposition is the formalization candidate.",
+      "motivation": "The axioms determine the invariant coupling level and the neutral distributions. Predicting the direction of the coupling response also requires information about how the spectral functions vary at the chosen parameter.",
+      "statement": "For an arbitrary complete spectral duality structure under the stated analytic hypotheses, give a necessary and sufficient condition at each $\\gamma\\in(0,1)$ for\n$$\n\\operatorname{sgn}\\bigl\\langle\\pi-\\pi^*,\\psi(\\gamma)\\bigr\\rangle\n=\n\\operatorname{sgn}\\bigl(\\partial_\\gamma C(\\pi,\\gamma)\\bigr)\n\\qquad\\text{for every }\\pi\\in\\overline{\\Delta}\\setminus\\Sigma.\n$$\nThe sign function takes the values $-1$, $0$, and $1$, so equality includes simultaneous vanishing. Probability vectors on the boundary are included.\n\nThe Lean target asks to verify the following candidate criterion using the spectral sums and their derivatives at the chosen parameter. If $w(\\gamma)=0$, the condition is $w'(\\gamma)=0$. Otherwise, the condition is that a single real $\\lambda$ satisfies\n$$\nw'_z(\\gamma)=\\lambda w_z(\\gamma)\n\\quad\\text{and}\\quad\n\\lambda s_z(\\gamma)-s'_z(\\gamma)\\ge0\n\\qquad\\text{for every }z\\in Z,\n$$\nwith strict inequality at every site with $w_z(\\gamma)\\ne0$. The required scalar in this case is determined by the ratio $w'_z(\\gamma)/w_z(\\gamma)$ at any site with $w_z(\\gamma)\\ne0$. Primes denote derivatives in the spectral parameter.",
+      "title": "Agreement of the geometric and analytic signs in spectral duality structures"
+    },
+    "zh": {
+      "contribution": "冻结命题把一般方向问题写成逐点的充要条件，检验由谱和及其一阶导数给出的候选判据是否适用于闭概率单纯形中的每个非中性分布，包括边界分布。",
+      "credit": "Juan Antonio Vega Coso 提出一般结构的方向问题，并证明原文指定两位置模型的同号判据。论文将早先无条件同号猜想的首个反例归功于 Tony Newton。冻结命题中的逐坐标判据是本次形式化提出的候选。",
+      "motivation": "谱对偶公理决定不变的耦合水平及中性分布。判断耦合随谱参数变化的方向，还需要知道谱函数在所考察点如何变化。",
+      "statement": "对满足所列分析假设的任意完整谱对偶结构，求一个逐点的充要条件，判定在给定 $\\gamma\\in(0,1)$ 时是否有\n$$\n\\operatorname{sgn}\\bigl\\langle\\pi-\\pi^*,\\psi(\\gamma)\\bigr\\rangle\n=\n\\operatorname{sgn}\\bigl(\\partial_\\gamma C(\\pi,\\gamma)\\bigr)\n\\qquad\\text{对每个 }\\pi\\in\\overline{\\Delta}\\setminus\\Sigma.\n$$\n符号函数取值为 $-1$、$0$、$1$，所以同号也包括两者同时为零。概率向量的取值范围包含单纯形的边界。\n\nLean 目标要求验证下列基于该点谱和及其导数的候选判据。若 $w(\\gamma)=0$，条件为 $w'(\\gamma)=0$。其余情形的条件是存在同一个实数 $\\lambda$，使\n$$\nw'_z(\\gamma)=\\lambda w_z(\\gamma)\n\\quad\\text{且}\\quad\n\\lambda s_z(\\gamma)-s'_z(\\gamma)\\ge0\n\\qquad\\text{对每个 }z\\in Z,\n$$\n并且每个满足 $w_z(\\gamma)\\ne0$ 的位置都取严格不等号。此时任取一个满足 $w_z(\\gamma)\\ne0$ 的位置，商 $w'_z(\\gamma)/w_z(\\gamma)$ 即确定所需的标量。撇号表示对谱参数求导。",
+      "title": "谱对偶结构中几何符号与解析符号的一致判据"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-010902-BE5C-SpectralDualityOrientationAgreementCriterion",
+  "review_scope": {
+    "boundary_cases": "Test distributions may have zero coordinates. The comparison includes zero values of either sign expression, and the candidate treats a zero numerator vector separately from a nonzero vector with some zero coordinates.",
+    "correspondence": {
+      "conclusion": "At each parameter, agreement for every nonneutral distribution is equivalent to a vanishing numerator derivative when the numerator vector vanishes, or to the stated common scalar and sitewise inequalities when the vector is nonzero.",
+      "correspondence": "Finite types enumerate the sites and the spectral functions. Real trichotomy identifies the pair of strict-sign equivalences with equality of the three-valued signs. The Lean conclusion tests the coordinate criterion in both directions.",
+      "definitions": "Definition Two dot One gives the complete structure. The two numbered equations on page four define the spectral sums and coupling. Definition Two dot Two and the following paragraph give the closed neutral set and the response gradient at a neutral interior point.",
+      "hypotheses": "The frozen statement retains both amplitude axioms and all four skeleton axioms, along with spectral independence and positivity on the open interval. Differentiability on that interval makes the derivative in the direction question meaningful.",
+      "reviewer": "site-review--ofT5N2BOn_-5PbEK2kpN_WQ-gABK7HEACLJD3hBQO8",
+      "scope": "The source asks about arbitrary complete structures with the analytic hypotheses. The coordinate formula is a candidate supplied by the formalization. The paper establishes its own ratio criterion for a specified two-site model.",
+      "source_statement": "Vega Coso asks for a general criterion in the Orientation paragraph of Section Nine on page eighteen. Section Six specifies both signs and states the pointwise equivalence for the two-site model."
+    },
+    "dependencies": "The quotient and gradient use positive probability averages of the site denominators. Since the parameter lies in the open interval, differentiability on that interval supplies the ordinary derivatives used in Lean. The frozen proposition imports Mathlib.",
+    "domains": "Sites and modes form finite index sets, with at least one site. The spectral parameter is strictly between zero and one, the reference distribution is a neutral interior point, and test distributions range over the closed simplex outside the separatrix.",
+    "nonvacuity": "The paper exhibits a complete two-site model with positive differentiable independent spectral functions, a neutral interior distribution and nonneutral vertices. This model permits both agreement and disagreement at interior parameters as its spectral functions vary.",
+    "preparer": "site-publication-b9bd960e6df9bf724caf671f5ca785e2c226ec7a",
+    "reviewer": "site-review--ofT5N2BOn_-5PbEK2kpN_WQ-gABK7HEACLJD3hBQO8",
+    "source_sha256": "eff0068c2b92aabd1513f2956cc7f529fc8756f5bf577d89f22250699daaaaca",
+    "target_digest": "8818548262eafded5aebcd8811f56ebc312b668d285f18514af55ed1149b16d8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Juan Antonio Vega Coso"
+    ],
+    "locator": "Section Nine, page eighteen, the Orientation paragraph.",
+    "path": "README.md",
+    "prior_credit": "Juan Antonio Vega Coso proved the two-site coincidence criterion in Theorem Six dot Two. Remark Six dot Four credits Tony Newton with the first counterexample to the earlier unconditional orientation conjecture.",
+    "revision": "b9bd960e6df9bf724caf671f5ca785e2c226ec7a",
+    "sha256": "eff0068c2b92aabd1513f2956cc7f529fc8756f5bf577d89f22250699daaaaca"
+  },
+  "source_digest": "eff0068c2b92aabd1513f2956cc7f529fc8756f5bf577d89f22250699daaaaca",
+  "sources": {
+    "README.md": {
+      "sha256": "eff0068c2b92aabd1513f2956cc7f529fc8756f5bf577d89f22250699daaaaca"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (m N : ℕ) (σ : Fin m → Fin m) (κ : Fin m → ℝ) (K : ℝ)\n    (A B : Fin N → Fin m → ℝ) (f : Fin N → ℝ → ℝ),\n    0 < m →\n    Function.Involutive σ →\n    (∀ z, 0 < κ z) →\n    (∀ z, κ z * κ (σ z) = K) →\n    LinearIndependent ℝ (fun z : Fin m => fun ν : Fin N => A ν z) →\n    (∀ ν z, B ν z = κ z * A ν (σ z)) →\n    LinearIndependent ℝ (fun ν : Fin N => fun t : Set.Ioo (0 : ℝ) 1 => f ν t.1) →\n    (∀ ν, DifferentiableOn ℝ (f ν) (Set.Ioo 0 1)) →\n    let u : Fin m → ℝ → ℝ := fun z t =>\n      Finset.univ.sum (fun ν => f ν t * A ν z)\n    let s : Fin m → ℝ → ℝ := fun z t =>\n      Finset.univ.sum (fun ν => f ν t * (A ν z + B ν z))\n    let invariant : ℝ := 1 / (1 + Real.sqrt K)\n    let w : Fin m → ℝ → ℝ := fun z t => u z t - invariant * s z t\n    let dot : (Fin m → ℝ) → (Fin m → ℝ) → ℝ := fun p x =>\n      Finset.univ.sum (fun z => p z * x z)\n    let probability : (Fin m → ℝ) → Prop := fun p =>\n      (∀ z, 0 ≤ p z) ∧ (Finset.univ.sum (fun z => p z)) = 1\n    let neutral : (Fin m → ℝ) → Prop := fun p =>\n      ∀ z, Real.sqrt K * p (σ z) = κ z * p z\n    (∀ z (t : ℝ), t ∈ Set.Ioo (0 : ℝ) 1 → 0 < s z t) →\n    ∀ (pStar : Fin m → ℝ), probability pStar → (∀ z, 0 < pStar z) → neutral pStar →\n    ∀ (γ : ℝ), γ ∈ Set.Ioo (0 : ℝ) 1 →\n      let wRate : Fin m → ℝ := fun z => deriv (w z) γ\n      let sRate : Fin m → ℝ := fun z => deriv (s z) γ\n      (∀ (p : Fin m → ℝ), probability p → ¬ neutral p →\n        let geometric := dot (fun z => p z - pStar z)\n          (fun z => w z γ / dot pStar (fun j => s j γ))\n        let analytic := deriv (fun t => dot p (fun z => u z t) / dot p (fun z => s z t)) γ\n        (0 < geometric ↔ 0 < analytic) ∧ (geometric < 0 ↔ analytic < 0)) ↔\n      (((∀ z, w z γ = 0) ∧ (∀ z, wRate z = 0)) ∨\n        ((∃ z, w z γ ≠ 0) ∧\n          ∃ scale : ℝ,\n            (∀ z, wRate z = scale * w z γ) ∧\n            (∀ z, 0 ≤ scale * s z γ - sRate z) ∧\n            (∀ z, w z γ ≠ 0 → 0 < scale * s z γ - sRate z)))\n",
+    "state": "preparing",
+    "target_digest": "8818548262eafded5aebcd8811f56ebc312b668d285f18514af55ed1149b16d8"
+  },
+  "target_id": "proposition"
+}
